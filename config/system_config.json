@@ -1,0 +1,95 @@
+{
+    "system": {
+        "version": "1.0.0",
+        "device_id": "edge_device_001",
+        "log_level": "INFO"
+    },
+    "sensor": {
+        "vibration": {
+            "enabled": true,
+            "sample_rate_hz": 1000,
+            "buffer_size": 1024,
+            "i2c_address": 104,
+            "sensitivity": 0.001,
+            "use_simulation": true
+        },
+        "temperature": {
+            "enabled": true,
+            "sample_interval_ms": 1000,
+            "buffer_size": 100,
+            "device_id": "28-000000000000",
+            "use_simulation": true
+        }
+    },
+    "camera": {
+        "enabled": true,
+        "resolution": [640, 480],
+        "fps": 15,
+        "device_index": 0,
+        "use_raspicam": false,
+        "buffer_size": 30
+    },
+    "model": {
+        "backbone": "mobilevit_xxs",
+        "input_size": [224, 224],
+        "num_classes": 2,
+        "dropout": 0.1,
+        "fusion_strategy": "attention",
+        "use_quantization": true
+    },
+    "detection": {
+        "threshold_method": "ewma",
+        "ewma_alpha": 0.3,
+        "initial_threshold": 0.5,
+        "min_threshold": 0.1,
+        "max_threshold": 0.9,
+        "contiguous_anomalies_required": 3,
+        "cooldown_period_ms": 5000,
+        "detection_interval_ms": 100
+    },
+    "federated": {
+        "enabled": true,
+        "client_id": "edge_device_001",
+        "server_url": "http://localhost:5000",
+        "local_epochs": 5,
+        "local_batch_size": 8,
+        "learning_rate": 0.001,
+        "min_samples_for_update": 100,
+        "communication_interval": 3600,
+        "use_differential_privacy": true,
+        "dp_epsilon": 1.0,
+        "dp_delta": 1e-5,
+        "dp_clip_norm": 1.0
+    },
+    "edge": {
+        "enable_optimization": true,
+        "quantization_bits": 8,
+        "enable_sparsification": true,
+        "sparsity_threshold": 0.001,
+        "max_cpu_usage_percent": 90.0,
+        "max_cpu_temp_celsius": 80.0,
+        "monitor_interval_ms": 1000
+    },
+    "alarm": {
+        "enabled": true,
+        "severity_thresholds": {
+            "low": 0.3,
+            "medium": 0.6,
+            "high": 0.8
+        },
+        "notification_method": ["console", "log"],
+        "enable_sound": false,
+        "enable_email": false,
+        "email_recipients": [],
+        "enable_webhook": false,
+        "webhook_url": ""
+    },
+    "logging": {
+        "enabled": true,
+        "level": "INFO",
+        "file_path": "logs/anomaly_detection.log",
+        "max_size_mb": 100,
+        "backup_count": 5,
+        "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    }
+}
